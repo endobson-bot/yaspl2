@@ -1,0 +1,18 @@
+#:module (t3-closures-adts)
+#:import { (io) (numbers) (prim) }
+(export (#:values main))
+(types
+  (define-type Expr
+    (lit [n : Int])
+    (bin [op : (Int Int -> Int)] [l : Expr] [r : Expr])))
+(define (eval [e : Expr]) : Int
+  (case e
+    [(lit n) n]
+    [(bin op l r) (op (eval l) (eval r))]))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([e (bin (lambda ([a : Int] [b : Int]) (* a b))
+                (lit 3)
+                (bin (lambda ([a : Int] [b : Int]) (+ a b)) (lit 2) (lit 5)))])
+    (begin
+      (write-line (integer->decimal-bytes (eval e)) stdout)
+      0)))

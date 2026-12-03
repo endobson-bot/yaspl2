@@ -1,0 +1,17 @@
+#:module (t3-args-stdin-stderr-bytes)
+#:import { (bytes) (io) (list) (prim) }
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (case (args->list args)
+    [(cons _ (cons flag (empty)))
+     (let ([in (read-all-bytes stdin)])
+       (if (bytes=? flag #"--rev")
+           (begin
+             (write-line #"reversing" stderr)
+             (write-line (bytes-reverse in) stdout)
+             0)
+           (begin
+             (write-line in stdout)
+             0)))]
+    [_ 1]))

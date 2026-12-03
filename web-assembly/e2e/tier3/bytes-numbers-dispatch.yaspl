@@ -1,0 +1,18 @@
+#:module (t3-bytes-numbers-dispatch)
+#:import { (bytes) (data lifted-primitives) (io) (maybe) (numbers) (prim) }
+(export (#:values main))
+(types)
+(define (parse-num [b : Bytes]) : (Maybe LiftedInt)
+  (if (starts-with? b #"0x")
+      (hexadecimal-bytes->integer (subbytes b 2 (bytes-length b)))
+      (decimal-bytes->integer b)))
+(define (show [m : (Maybe LiftedInt)]) : Bytes
+  (case m
+    [(just (lifted-int v)) (integer->decimal-bytes v)]
+    [(nothing) #"err"]))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (show (parse-num #"0xFF")) stdout)
+    (write-line (show (parse-num #"42")) stdout)
+    (write-line (show (parse-num #"xyz")) stdout)
+    0))

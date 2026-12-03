@@ -1,0 +1,14 @@
+#:module (t3-either-maybe-pipeline)
+#:import { (data lifted-primitives) (either) (io) (maybe) (numbers) (prim) }
+(export (#:values main))
+(types)
+(define (safe-div [a : Int] [b : Int]) : (Either Bytes LiftedInt)
+  (if (= b 0) (left #"div0") (right (lifted-int (quotient a b)))))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (case (decimal-bytes->integer (read-all-bytes stdin))
+    [(nothing) (begin (write-line #"parse" stderr) 1)]
+    [(just (lifted-int d))
+     (case (safe-div 500 d)
+       [(left e) (begin (write-line e stderr) 2)]
+       [(right (lifted-int q))
+        (begin (write-line (integer->decimal-bytes q) stdout) 0)])]))

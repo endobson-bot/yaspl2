@@ -1,0 +1,13 @@
+#:module (t3-closures-bitwise)
+#:import { (io) (prim) }
+(export (#:values main))
+(types)
+(define (has-bit? [bit : Int]) : (Int -> Boolean)
+  (let ([mask (logical-shift-left 1 bit)])
+    (lambda ([val : Int]) (not (= (bitwise-and val mask) 0)))))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([bit3? (has-bit? 3)])
+    (begin
+      (write-line (if (bit3? 12) #"T" #"F") stdout)
+      (write-line (if (bit3? 4) #"T" #"F") stdout)
+      0)))

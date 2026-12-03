@@ -1,0 +1,12 @@
+#:module (t3-sized-types-bytes)
+#:import { (bytes) (io) (numbers) (prim) }
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([b (make-bytes 4)])
+    (begin
+      (bytes-set!/u16-le b 0 (u16 4660))
+      (let ([v (bytes-ref/u16-le b 0)])
+        (begin
+          (write-line (integer->decimal-bytes v) stdout)
+          0)))))
