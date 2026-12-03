@@ -228,7 +228,6 @@ yaspl_library(
     srcs = ["http-server.yaspl"],
     deps = [
         ":buffered-port",
-        ":io",
         ":tcp",
         "//libraries/data:lifted-primitives",
         "//libraries/data:list",
@@ -1149,6 +1148,11 @@ yaspl_binary(
         "//libraries/yaspl/languages:source-language",
     ],
 )
+
+exports_files([
+    "io.yaspl",
+    "panic.yaspl",
+])
 
 test_suite(
     name = "package_tests",
