@@ -1,0 +1,9 @@
+#:module (t2-bool-not-chains)
+#:import { (io) (prim) }
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (if (not (not (not #f))) #"T" #"F") stdout)
+    (write-line (if (not (not (not #t))) #"T" #"F") stdout)
+    0))

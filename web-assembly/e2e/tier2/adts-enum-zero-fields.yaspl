@@ -1,0 +1,13 @@
+#:module (t2-adts-enum-zero-fields)
+#:import { (io) (prim) }
+(export (#:values main))
+(types
+  (define-type Color (red) (green) (blue)))
+(define (show [c : Color]) : Bytes
+  (case c [(red) #"R"] [(green) #"G"] [(blue) #"B"]))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (show (red)) stdout)
+    (write-line (show (green)) stdout)
+    (write-line (show (blue)) stdout)
+    0))

@@ -1,0 +1,10 @@
+#:module (t2-rec-mutual-200k)
+#:import { (io) (prim) }
+(export (#:values main))
+(types)
+(define (e? [n : Int]) : Boolean (if (= n 0) #t (o? (- n 1))))
+(define (o? [n : Int]) : Boolean (if (= n 0) #f (e? (- n 1))))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (if (o? 200001) #"odd" #"even") stdout)
+    0))

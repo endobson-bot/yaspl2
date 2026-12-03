@@ -1,0 +1,11 @@
+#:module (t2-closures-compose)
+#:import { (io) (numbers) (prim) }
+(export (#:values main))
+(types)
+(define (compose [f : (Int -> Int)] [g : (Int -> Int)]) : (Int -> Int)
+  (lambda ([x : Int]) (f (g x))))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([h (compose (lambda ([x : Int]) (* x 2)) (lambda ([x : Int]) (+ x 1)))])
+    (begin
+      (write-line (integer->decimal-bytes (h 10)) stdout)
+      0)))

@@ -1,0 +1,13 @@
+#:module (t2-adts-case-bytes-empty)
+#:import { (io) (prim) }
+(export (#:values main))
+(types)
+(define (check [b : Bytes]) : Bytes
+  (case b
+    [#"" #"empty"]
+    [_ #"other"]))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (check #"") stdout)
+    (write-line (check #"a") stdout)
+    0))

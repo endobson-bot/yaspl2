@@ -1,0 +1,11 @@
+#:module (t2-arith-u8-s8-bounds)
+#:import { (io) (numbers) (prim) }
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (integer->decimal-bytes (u8->s64 (u8 0))) stdout)
+    (write-line (integer->decimal-bytes (u8->s64 (u8 255))) stdout)
+    (write-line (integer->decimal-bytes (s8->s64 (s8 (- 0 128)))) stdout)
+    (write-line (integer->decimal-bytes (s8->s64 (s8 127))) stdout)
+    0))

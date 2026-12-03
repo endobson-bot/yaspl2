@@ -1,0 +1,11 @@
+#:module (t2-bool-if-returning-fn)
+#:import { (io) (numbers) (prim) }
+(export (#:values main))
+(types)
+(define (choose [inc? : Boolean]) : (Int -> Int)
+  (if inc? (lambda ([x : Int]) (+ x 1)) (lambda ([x : Int]) (- x 1))))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (integer->decimal-bytes ((choose #t) 10)) stdout)
+    (write-line (integer->decimal-bytes ((choose #f) 10)) stdout)
+    0))

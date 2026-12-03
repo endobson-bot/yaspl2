@@ -1,0 +1,15 @@
+#:module (t2-rec-list-accum)
+#:import { (data lifted-primitives) (io) (list) (numbers) (prim) }
+(export (#:values main))
+(types)
+(define (build-n [n : Int] [acc : (List LiftedInt)]) : (List LiftedInt)
+  (if (= n 0) acc (build-n (- n 1) (cons (lifted-int n) acc))))
+(define (len-tail [xs : (List LiftedInt)] [acc : Int]) : Int
+  (case xs
+    [(empty) acc]
+    [(cons _ t) (len-tail t (+ acc 1))]))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([xs (build-n 1000 (ann (List LiftedInt) (empty)))])
+    (begin
+      (write-line (integer->decimal-bytes (len-tail xs 0)) stdout)
+      0)))

@@ -1,0 +1,13 @@
+#:module (t2-adts-nested-match)
+#:import { (data lifted-primitives) (either) (io) (maybe) (numbers) (prim) }
+(export (#:values main))
+(types)
+(define (extract [v : (Maybe (Either Bytes LiftedInt))]) : Int
+  (case v
+    [(just (right (lifted-int n))) n]
+    [_ 0]))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (integer->decimal-bytes (extract (just (ann (Either Bytes LiftedInt) (right (lifted-int 77)))))) stdout)
+    (write-line (integer->decimal-bytes (extract (just (ann (Either Bytes LiftedInt) (left #"x"))))) stdout)
+    0))

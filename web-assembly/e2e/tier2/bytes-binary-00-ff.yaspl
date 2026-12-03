@@ -1,0 +1,12 @@
+#:module (t2-bytes-binary-00-ff)
+#:import { (io) (numbers) (prim) }
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([b (make-bytes 2)])
+    (begin
+      (bytes-set! b 0 (u8 0))
+      (bytes-set! b 1 (u8 255))
+      (write-line (integer->decimal-bytes (u8->s64 (bytes-ref b 0))) stdout)
+      (write-line (integer->decimal-bytes (u8->s64 (bytes-ref b 1))) stdout)
+      0)))

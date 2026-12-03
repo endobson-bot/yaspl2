@@ -1,0 +1,20 @@
+#:module (t2-closures-in-adt)
+#:import { (io) (list) (numbers) (prim) }
+(export (#:values main))
+(types
+  (define-type Op
+    (op [fn : (Int -> Int)])))
+(define (apply-ops [ops : (List Op)] [x : Int] [out : OutputPort]) : Void
+  (case ops
+    [(empty) (void)]
+    [(cons (op f) rest)
+     (begin
+       (write-line (integer->decimal-bytes (f x)) out)
+       (apply-ops rest x out))]))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([ops (varargs list
+               (op (lambda ([n : Int]) (+ n 1)))
+               (op (lambda ([n : Int]) (* n 2))))])
+    (begin
+      (apply-ops ops 10 stdout)
+      0)))

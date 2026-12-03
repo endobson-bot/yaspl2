@@ -1,0 +1,10 @@
+#:module (t2-bytes-eq-prefix-diff-len)
+#:import { (bytes) (io) (prim) }
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (if (bytes=? #"abc" #"abcd") #"eq" #"neq") stdout)
+    (write-line (if (bytes=? #"abcd" #"abc") #"eq" #"neq") stdout)
+    (write-line (if (bytes=? #"xyz" #"xyz") #"eq" #"neq") stdout)
+    0))

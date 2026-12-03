@@ -1,0 +1,9 @@
+#:module (t2-bool-begin-single)
+#:import { (io) (numbers) (prim) }
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([x (begin 7)])
+    (begin
+      (write-line (integer->decimal-bytes x) stdout)
+      0)))

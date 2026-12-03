@@ -1,0 +1,10 @@
+#:module (t2-arith-large-64bit)
+#:import { (io) (numbers) (prim) }
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([big (logical-shift-left 1 62)])
+    (begin
+      (write-line (integer->decimal-bytes big) stdout)
+      (write-line (integer->decimal-bytes (- 0 big)) stdout)
+      0)))

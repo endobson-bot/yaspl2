@@ -1,0 +1,11 @@
+#:module (t2-rec-indirect-150k)
+#:import { (io) (numbers) (prim) }
+(export (#:values main))
+(types)
+(define (apply0 [f : (-> Int)]) : Int (f))
+(define (step [n : Int] [acc : Int]) : Int
+  (if (= n 0) acc (apply0 (lambda () (step (- n 1) (+ acc 1))))))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (integer->decimal-bytes (step 150000 0)) stdout)
+    0))

@@ -1,0 +1,9 @@
+#:module (t2-bytes-append-empty)
+#:import { (bytes) (io) (list) (numbers) (prim) }
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (integer->decimal-bytes (bytes-length (bytes-append (ann (List Bytes) (empty))))) stdout)
+    (write-line (bytes-append (varargs list #"" #"x" #"" #"y" #"")) stdout)
+    0))

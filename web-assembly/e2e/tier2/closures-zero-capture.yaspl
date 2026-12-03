@@ -1,0 +1,9 @@
+#:module (t2-closures-zero-capture)
+#:import { (io) (numbers) (prim) }
+(export (#:values main))
+(types)
+(define (apply1 [f : (Int -> Int)] [x : Int]) : Int (f x))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (integer->decimal-bytes (apply1 (lambda ([n : Int]) (* n n)) 5)) stdout)
+    0))

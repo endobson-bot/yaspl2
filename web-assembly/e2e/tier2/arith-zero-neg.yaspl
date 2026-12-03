@@ -1,0 +1,11 @@
+#:module (t2-arith-zero-neg)
+#:import { (io) (numbers) (prim) }
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (integer->decimal-bytes (+ 0 0)) stdout)
+    (write-line (integer->decimal-bytes (* 12345 0)) stdout)
+    (write-line (integer->decimal-bytes (- 0 42)) stdout)
+    (write-line (integer->decimal-bytes (* (- 0 6) (- 0 7))) stdout)
+    0))

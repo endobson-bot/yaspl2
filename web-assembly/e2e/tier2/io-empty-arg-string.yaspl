@@ -1,0 +1,16 @@
+#:module (t2-io-empty-arg-string)
+#:import { (bytes) (io) (list) (numbers) (prim) }
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (case (args->list args)
+    [(cons _ (cons a (cons b (cons c (empty)))))
+     (begin
+       (write-all-bytes #"3:" stdout)
+       (write-all-bytes (integer->decimal-bytes (bytes-length a)) stdout)
+       (write-all-bytes #"," stdout)
+       (write-all-bytes (integer->decimal-bytes (bytes-length b)) stdout)
+       (write-all-bytes #"," stdout)
+       (write-line (integer->decimal-bytes (bytes-length c)) stdout)
+       0)]
+    [_ 1]))

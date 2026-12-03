@@ -1,0 +1,10 @@
+#:module (t2-rec-deep-250k)
+#:import { (io) (numbers) (prim) }
+(export (#:values main))
+(types)
+(define (loop [n : Int] [acc : Int]) : Int
+  (if (= n 0) acc (loop (- n 1) (+ acc 1))))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (integer->decimal-bytes (loop 250000 0)) stdout)
+    0))

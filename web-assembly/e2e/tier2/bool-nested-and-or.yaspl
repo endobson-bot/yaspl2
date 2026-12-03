@@ -1,0 +1,10 @@
+#:module (t2-bool-nested-and-or)
+#:import { (io) (prim) }
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-all-bytes (if (and (or #f #t) (and #t (not #f))) #"1" #"0") stdout)
+    (write-all-bytes (if (or (and #t #f) (not (or #f #t))) #"1" #"0") stdout)
+    (newline stdout)
+    0))

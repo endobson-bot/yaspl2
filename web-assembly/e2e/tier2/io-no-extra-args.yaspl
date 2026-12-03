@@ -1,0 +1,11 @@
+#:module (t2-io-no-extra-args)
+#:import { (bytes) (io) (list) (numbers) (prim) }
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (case (args->list args)
+    [(empty) 1]
+    [(cons _ rest)
+     (begin
+       (write-line (integer->decimal-bytes (length rest)) stdout)
+       0)]))

@@ -1,0 +1,10 @@
+#:module (t2-closures-zero-arg)
+#:import { (io) (numbers) (prim) }
+(export (#:values main))
+(types)
+(define (run-thunk [f : (-> Int)]) : Int (f))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([t (lambda () 123)])
+    (begin
+      (write-line (integer->decimal-bytes (run-thunk t)) stdout)
+      0)))

@@ -1,0 +1,15 @@
+#:module (t2-adts-case-int-bounds)
+#:import { (io) (prim) }
+(export (#:values main))
+(types)
+(define (classify [n : Int]) : Bytes
+  (case n
+    [0 #"zero"]
+    [1000000 #"million"]
+    [_ #"other"]))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (classify 0) stdout)
+    (write-line (classify 1000000) stdout)
+    (write-line (classify (- 0 2)) stdout)
+    0))

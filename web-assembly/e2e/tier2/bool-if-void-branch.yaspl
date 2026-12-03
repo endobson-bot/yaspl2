@@ -1,0 +1,11 @@
+#:module (t2-bool-if-void-branch)
+#:import { (io) (prim) }
+(export (#:values main))
+(types)
+(define (maybe-print [flag : Boolean] [out : OutputPort]) : Void
+  (if flag (write-line #"printed" out) (void)))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (maybe-print #f stdout)
+    (maybe-print #t stdout)
+    0))

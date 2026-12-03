@@ -1,0 +1,9 @@
+#:module (t2-io-empty-stdin)
+#:import { (io) (numbers) (prim) }
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([b (read-all-bytes stdin)])
+    (begin
+      (write-line (integer->decimal-bytes (bytes-length b)) stdout)
+      0)))

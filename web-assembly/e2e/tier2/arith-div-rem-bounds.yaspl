@@ -1,0 +1,15 @@
+#:module (t2-arith-div-rem-bounds)
+#:import { (io) (numbers) (prim) }
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (integer->decimal-bytes (quotient 0 7)) stdout)
+    (write-line (integer->decimal-bytes (remainder 0 7)) stdout)
+    (write-line (integer->decimal-bytes (quotient 7 7)) stdout)
+    (write-line (integer->decimal-bytes (remainder 7 7)) stdout)
+    (write-line (integer->decimal-bytes (quotient 7 8)) stdout)
+    (write-line (integer->decimal-bytes (remainder 7 8)) stdout)
+    (write-line (integer->decimal-bytes (quotient 1000000007 1000)) stdout)
+    (write-line (integer->decimal-bytes (remainder 1000000007 1000)) stdout)
+    0))

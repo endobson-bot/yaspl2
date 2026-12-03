@@ -1,0 +1,12 @@
+#:module (t2-bytes-empty)
+#:import { (bytes) (io) (numbers) (prim) }
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([a #""])
+    (let ([b (make-bytes 0)])
+      (begin
+        (write-line (integer->decimal-bytes (bytes-length a)) stdout)
+        (write-line (integer->decimal-bytes (bytes-length b)) stdout)
+        (write-line (if (bytes=? a b) #"eq" #"neq") stdout)
+        0))))

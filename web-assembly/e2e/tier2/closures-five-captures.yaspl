@@ -1,0 +1,11 @@
+#:module (t2-closures-five-captures)
+#:import { (io) (numbers) (prim) }
+(export (#:values main))
+(types)
+(define (make-sum6 [a : Int] [b : Int] [c : Int] [d : Int] [e : Int]) : (Int -> Int)
+  (lambda ([f : Int]) (+ a (+ b (+ c (+ d (+ e f)))))))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([fn (make-sum6 1 2 3 4 5)])
+    (begin
+      (write-line (integer->decimal-bytes (fn 10)) stdout)
+      0)))

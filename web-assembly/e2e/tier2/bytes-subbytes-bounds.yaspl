@@ -1,0 +1,10 @@
+#:module (t2-bytes-subbytes-bounds)
+#:import { (bytes) (io) (numbers) (prim) }
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([s #"abcd"])
+    (begin
+      (write-line (integer->decimal-bytes (bytes-length (subbytes s 2 2))) stdout)
+      (write-line (subbytes s 0 4) stdout)
+      0)))

@@ -1,0 +1,10 @@
+#:module (t2-adts-empty-list)
+#:import { (data lifted-primitives) (io) (list) (numbers) (prim) }
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([xs (ann (List LiftedInt) (empty))])
+    (begin
+      (write-line (integer->decimal-bytes (length xs)) stdout)
+      (write-line (case xs [(empty) #"empty"] [(cons _ _) #"nonempty"]) stdout)
+      0)))

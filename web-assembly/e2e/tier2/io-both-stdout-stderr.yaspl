@@ -1,0 +1,9 @@
+#:module (t2-io-both-stdout-stderr)
+#:import { (io) (prim) }
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line #"out-msg" stdout)
+    (write-line #"err-msg" stderr)
+    7))

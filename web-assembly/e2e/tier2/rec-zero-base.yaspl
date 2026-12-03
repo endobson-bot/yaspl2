@@ -1,0 +1,10 @@
+#:module (t2-rec-zero-base)
+#:import { (io) (numbers) (prim) }
+(export (#:values main))
+(types)
+(define (count [n : Int] [acc : Int]) : Int
+  (if (<= n 0) acc (count (- n 1) (+ acc 1))))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (integer->decimal-bytes (count 0 0)) stdout)
+    0))

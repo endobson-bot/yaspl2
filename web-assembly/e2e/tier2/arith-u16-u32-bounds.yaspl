@@ -1,0 +1,11 @@
+#:module (t2-arith-u16-u32-bounds)
+#:import { (io) (numbers) (prim) }
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (integer->decimal-bytes (u16->s64 (u16 65535))) stdout)
+    (write-line (integer->decimal-bytes (s16->s64 (s16 (- 0 32768)))) stdout)
+    (write-line (integer->decimal-bytes (u32->s64 (u32 4294967295))) stdout)
+    (write-line (integer->decimal-bytes (s32->s64 (s32 (- 0 2147483648)))) stdout)
+    0))
