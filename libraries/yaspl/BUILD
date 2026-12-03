@@ -1,6 +1,7 @@
 load(
     "//libraries:yaspl.bzl",
     "yaspl_bootstrap_library",
+    "yaspl_library",
     "yaspl_make_variables",
     "yaspl_test",
     "yaspl_toolchain",
@@ -98,6 +99,54 @@ yaspl_bootstrap_library(
         "//libraries/prim-language:register-language",
         "//libraries/prim-language:register-language-builder",
         "//libraries/prim-language:variant-info",
+    ],
+)
+
+yaspl_library(
+    name = "intermediate-to-wasm",
+    srcs = ["intermediate-to-wasm.yaspl"],
+    deps = [
+        ":math-operations",
+        ":var",
+        ":wasm-runtime",
+        "//libraries:intermediate-expression",
+        "//libraries:intermediate-language",
+        "//libraries:module-name",
+        "//libraries:prim-names",
+        "//libraries:top-level-name",
+        "//libraries:variant-info",
+        "//libraries/data:bytes",
+        "//libraries/data:dict",
+        "//libraries/data:join-list",
+        "//libraries/data:lifted-primitives",
+        "//libraries/data:list",
+        "//libraries/data:maybe",
+        "//libraries/data:tuples",
+        "//libraries/formats:web-assembly",
+    ],
+)
+
+yaspl_test(
+    name = "intermediate-to-wasm-test",
+    srcs = ["intermediate-to-wasm-test.yaspl"],
+    deps = [
+        ":intermediate-to-wasm",
+        ":math-operations",
+        ":var",
+        "//libraries:intermediate-expression",
+        "//libraries:intermediate-language",
+        "//libraries:io",
+        "//libraries:module-name",
+        "//libraries:prim-names",
+        "//libraries:prim-types",
+        "//libraries:top-level-name",
+        "//libraries:variant-info",
+        "//libraries:yunit",
+        "//libraries/data:bytes",
+        "//libraries/data:dict",
+        "//libraries/data:lifted-primitives",
+        "//libraries/data:list",
+        "//libraries/data:maybe",
     ],
 )
 
@@ -213,6 +262,19 @@ yaspl_bootstrap_library(
     ],
 )
 
+yaspl_library(
+    name = "wasm-runtime",
+    srcs = ["wasm-runtime.yaspl"],
+    deps = [
+        "//libraries:intermediate-language",
+        "//libraries:prim-names",
+        "//libraries:top-level-name",
+        "//libraries/data:bytes",
+        "//libraries/data:list",
+        "//libraries/formats:web-assembly",
+    ],
+)
+
 yaspl_bootstrap_library(
     name = "x86-64-assembly-printer",
     srcs = ["x86-64-assembly-printer.yaspl"],
@@ -272,6 +334,8 @@ yaspl_bootstrap_library(
         "//libraries/data:tuples",
     ],
 )
+
+exports_files(["wasm-test-runner.mjs"])
 
 test_suite(
     name = "package_tests",
