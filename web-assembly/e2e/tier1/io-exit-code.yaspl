@@ -1,0 +1,6 @@
+#:module (t1-io-exit-code)
+#:import { (prim) }
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  42)

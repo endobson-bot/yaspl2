@@ -1,0 +1,19 @@
+#:module (t1-bool-begin-seq)
+#:import {
+  (io)
+  (numbers)
+  (prim)
+}
+(export (#:values main))
+(types)
+(define (step [out : OutputPort]) : Int
+  (begin
+    (write-line #"one" out)
+    (write-line #"two" out)
+    (write-line #"three" out)
+    99))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([v (step stdout)])
+    (begin
+      (write-line (integer->decimal-bytes v) stdout)
+      0)))

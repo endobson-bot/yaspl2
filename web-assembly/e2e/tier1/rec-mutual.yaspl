@@ -1,0 +1,16 @@
+#:module (t1-rec-mutual)
+#:import {
+  (io)
+  (prim)
+}
+(export (#:values main))
+(types)
+(define (is-even? [n : Int]) : Boolean
+  (if (= n 0) #t (is-odd? (- n 1))))
+(define (is-odd? [n : Int]) : Boolean
+  (if (= n 0) #f (is-even? (- n 1))))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (if (is-even? 100) #"even" #"odd") stdout)
+    (write-line (if (is-odd? 101) #"odd" #"even") stdout)
+    0))

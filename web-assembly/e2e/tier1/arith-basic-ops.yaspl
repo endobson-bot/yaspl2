@@ -1,0 +1,16 @@
+#:module (t1-arith-basic-ops)
+#:import {
+  (io)
+  (numbers)
+  (prim)
+}
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (integer->decimal-bytes (+ 10 5)) stdout)
+    (write-line (integer->decimal-bytes (- 10 5)) stdout)
+    (write-line (integer->decimal-bytes (* 10 5)) stdout)
+    (write-line (integer->decimal-bytes (quotient 10 3)) stdout)
+    (write-line (integer->decimal-bytes (remainder 10 3)) stdout)
+    0))

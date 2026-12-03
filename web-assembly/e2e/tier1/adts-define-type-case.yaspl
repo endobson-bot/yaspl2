@@ -1,0 +1,20 @@
+#:module (t1-adts-define-type-case)
+#:import {
+  (io)
+  (numbers)
+  (prim)
+}
+(export (#:values main))
+(types
+  (define-type Shape
+    (square [side : Int])
+    (rect [w : Int] [h : Int])))
+(define (area [s : Shape]) : Int
+  (case s
+    [(square side) (* side side)]
+    [(rect w h) (* w h)]))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (integer->decimal-bytes (area (square 5))) stdout)
+    (write-line (integer->decimal-bytes (area (rect 4 6))) stdout)
+    0))

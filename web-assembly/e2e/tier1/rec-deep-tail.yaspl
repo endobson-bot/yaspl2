@@ -1,0 +1,16 @@
+#:module (t1-rec-deep-tail)
+#:import {
+  (io)
+  (numbers)
+  (prim)
+}
+(export (#:values main))
+(types)
+(define (sum-to [n : Int] [acc : Int]) : Int
+  (if (= n 0)
+      acc
+      (sum-to (- n 1) (+ acc n))))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (integer->decimal-bytes (sum-to 100000 0)) stdout)
+    0))

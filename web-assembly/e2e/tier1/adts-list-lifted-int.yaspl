@@ -1,0 +1,20 @@
+#:module (t1-adts-list-lifted-int)
+#:import {
+  (data lifted-primitives)
+  (io)
+  (list)
+  (numbers)
+  (prim)
+}
+(export (#:values main))
+(types)
+(define (sum-lifted [xs : (List LiftedInt)]) : Int
+  (case xs
+    [(empty) 0]
+    [(cons (lifted-int v) rest) (+ v (sum-lifted rest))]))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([xs (varargs list (lifted-int 10) (lifted-int 20) (lifted-int 30))])
+    (begin
+      (write-line (integer->decimal-bytes (length xs)) stdout)
+      (write-line (integer->decimal-bytes (sum-lifted xs)) stdout)
+      0)))

@@ -1,0 +1,15 @@
+#:module (t1-closures-lambda-basic)
+#:import {
+  (io)
+  (numbers)
+  (prim)
+}
+(export (#:values main))
+(types)
+(define (apply-twice [f : (Int -> Int)] [x : Int]) : Int
+  (f (f x)))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([add5 (lambda ([n : Int]) (+ n 5))])
+    (begin
+      (write-line (integer->decimal-bytes (apply-twice add5 5)) stdout)
+      0)))

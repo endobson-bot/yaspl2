@@ -1,0 +1,16 @@
+#:module (t1-bytes-literal-eq)
+#:import {
+  (bytes)
+  (io)
+  (prim)
+}
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([a #"hello"])
+    (let ([b #"hello"])
+      (let ([c #"world"])
+        (begin
+          (write-line (if (bytes=? a b) #"eq" #"neq") stdout)
+          (write-line (if (bytes=? a c) #"eq" #"neq") stdout)
+          0)))))

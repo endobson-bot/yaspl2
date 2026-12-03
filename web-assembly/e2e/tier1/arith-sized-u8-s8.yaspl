@@ -1,0 +1,15 @@
+#:module (t1-arith-sized-u8-s8)
+#:import {
+  (io)
+  (numbers)
+  (prim)
+}
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([a (u8 200)])
+    (let ([b (s8 (- 0 56))])
+      (begin
+        (write-line (integer->decimal-bytes (u8->s64 a)) stdout)
+        (write-line (integer->decimal-bytes (s8->s64 b)) stdout)
+        0))))

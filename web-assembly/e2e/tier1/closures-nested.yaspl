@@ -1,0 +1,17 @@
+#:module (t1-closures-nested)
+#:import {
+  (io)
+  (numbers)
+  (prim)
+}
+(export (#:values main))
+(types)
+(define (curry3 [a : Int]) : (Int -> (Int -> Int))
+  (lambda ([b : Int])
+    (lambda ([c : Int])
+      (* a (+ b c)))))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([f ((curry3 5) 4)])
+    (begin
+      (write-line (integer->decimal-bytes (f 8)) stdout)
+      0)))

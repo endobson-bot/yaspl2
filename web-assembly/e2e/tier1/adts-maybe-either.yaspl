@@ -1,0 +1,26 @@
+#:module (t1-adts-maybe-either)
+#:import {
+  (data lifted-primitives)
+  (either)
+  (io)
+  (maybe)
+  (numbers)
+  (prim)
+}
+(export (#:values main))
+(types)
+(define (show-maybe [m : (Maybe LiftedInt)]) : Bytes
+  (case m
+    [(just (lifted-int v)) (integer->decimal-bytes v)]
+    [(nothing) #"none"]))
+(define (show-either [e : (Either Bytes LiftedInt)]) : Bytes
+  (case e
+    [(left msg) msg]
+    [(right (lifted-int v)) (integer->decimal-bytes v)]))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (show-maybe (just (lifted-int 42))) stdout)
+    (write-line (show-maybe (ann (Maybe LiftedInt) (nothing))) stdout)
+    (write-line (show-either (ann (Either Bytes LiftedInt) (left #"err"))) stdout)
+    (write-line (show-either (ann (Either Bytes LiftedInt) (right (lifted-int 100)))) stdout)
+    0))

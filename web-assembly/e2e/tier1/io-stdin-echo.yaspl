@@ -1,0 +1,8 @@
+#:module (t1-io-stdin-echo)
+#:import { (io) (prim) }
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-all-bytes (read-all-bytes stdin) stdout)
+    0))

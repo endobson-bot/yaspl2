@@ -1,0 +1,19 @@
+#:module (t1-io-args-list)
+#:import { (bytes) (io) (list) (numbers) (prim) }
+(export (#:values main))
+(types)
+(define (print-all [xs : (List Bytes)] [out : OutputPort]) : Void
+  (case xs
+    [(empty) (void)]
+    [(cons h t)
+     (begin
+       (write-line h out)
+       (print-all t out))]))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (case (args->list args)
+    [(empty) 1]
+    [(cons _ rest)
+     (begin
+       (write-line (integer->decimal-bytes (length rest)) stdout)
+       (print-all rest stdout)
+       0)]))

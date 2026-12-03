@@ -1,0 +1,18 @@
+#:module (t1-rec-indirect-tail)
+#:import {
+  (io)
+  (numbers)
+  (prim)
+}
+(export (#:values main))
+(types)
+(define (call-thunk [f : (-> Int)]) : Int
+  (f))
+(define (loop [n : Int] [acc : Int]) : Int
+  (if (= n 0)
+      acc
+      (call-thunk (lambda () (loop (- n 1) (+ acc 1))))))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (integer->decimal-bytes (loop 100000 0)) stdout)
+    0))

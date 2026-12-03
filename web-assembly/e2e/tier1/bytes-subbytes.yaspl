@@ -1,0 +1,14 @@
+#:module (t1-bytes-subbytes)
+#:import {
+  (bytes)
+  (io)
+  (prim)
+}
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([s #"hello world"])
+    (begin
+      (write-line (subbytes s 1 4) stdout)
+      (write-line (subbytes s 6 11) stdout)
+      0)))

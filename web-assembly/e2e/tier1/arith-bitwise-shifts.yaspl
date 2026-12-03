@@ -1,0 +1,15 @@
+#:module (t1-arith-bitwise-shifts)
+#:import {
+  (io)
+  (numbers)
+  (prim)
+}
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (integer->decimal-bytes (bitwise-and 12 10)) stdout)
+    (write-line (integer->decimal-bytes (bitwise-ior 12 10)) stdout)
+    (write-line (integer->decimal-bytes (logical-shift-left 5 4)) stdout)
+    (write-line (integer->decimal-bytes (logical-shift-right 80 4)) stdout)
+    0))

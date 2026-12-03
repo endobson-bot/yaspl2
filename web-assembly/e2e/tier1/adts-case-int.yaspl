@@ -1,0 +1,20 @@
+#:module (t1-adts-case-int)
+#:import {
+  (io)
+  (prim)
+}
+(export (#:values main))
+(types)
+(define (name [n : Int]) : Bytes
+  (case n
+    [0 #"zero"]
+    [1 #"one"]
+    [2 #"two"]
+    [_ #"other"]))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (name 0) stdout)
+    (write-line (name 1) stdout)
+    (write-line (name 2) stdout)
+    (write-line (name 99) stdout)
+    0))

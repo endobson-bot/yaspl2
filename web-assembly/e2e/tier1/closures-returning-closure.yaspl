@@ -1,0 +1,17 @@
+#:module (t1-closures-returning-closure)
+#:import {
+  (io)
+  (numbers)
+  (prim)
+}
+(export (#:values main))
+(types)
+(define (make-adder [k : Int]) : (Int -> Int)
+  (lambda ([x : Int]) (+ x k)))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([add10 (make-adder 10)])
+    (let ([add20 (make-adder 20)])
+      (begin
+        (write-line (integer->decimal-bytes (add10 7)) stdout)
+        (write-line (integer->decimal-bytes (add20 3)) stdout)
+        0))))

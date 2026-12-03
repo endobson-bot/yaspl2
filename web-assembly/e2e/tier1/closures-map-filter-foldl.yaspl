@@ -1,0 +1,30 @@
+#:module (t1-closures-map-filter-foldl)
+#:import {
+  (data lifted-primitives)
+  (io)
+  (list)
+  (numbers)
+  (prim)
+}
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([xs (varargs list (lifted-int 1) (lifted-int 2) (lifted-int 3) (lifted-int 4))])
+    (let ([evens (filter (lambda ([x : LiftedInt])
+                           (match-define (lifted-int v) x)
+                           (= (remainder v 2) 0))
+                         xs)])
+      (let ([doubled (map (lambda ([x : LiftedInt])
+                            (match-define (lifted-int v) x)
+                            (lifted-int (* v 4)))
+                          evens)])
+        (let ([total (foldl (lambda ([x : LiftedInt] [acc : LiftedInt])
+                              (match-define (lifted-int v) x)
+                              (match-define (lifted-int a) acc)
+                              (lifted-int (+ v a)))
+                            doubled
+                            (lifted-int 0))])
+          (match-define (lifted-int res) total)
+          (begin
+            (write-line (integer->decimal-bytes res) stdout)
+            0))))))

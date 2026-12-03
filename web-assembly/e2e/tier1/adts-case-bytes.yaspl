@@ -1,0 +1,19 @@
+#:module (t1-adts-case-bytes)
+#:import {
+  (io)
+  (numbers)
+  (prim)
+}
+(export (#:values main))
+(types)
+(define (cmd-id [b : Bytes]) : Int
+  (case b
+    [#"start" 1]
+    [#"stop" 2]
+    [_ 0]))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (integer->decimal-bytes (cmd-id #"start")) stdout)
+    (write-line (integer->decimal-bytes (cmd-id #"stop")) stdout)
+    (write-line (integer->decimal-bytes (cmd-id #"unknown")) stdout)
+    0))

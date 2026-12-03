@@ -1,0 +1,15 @@
+#:module (t1-arith-sized-u16-s16)
+#:import {
+  (io)
+  (numbers)
+  (prim)
+}
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([a (u16 50000)])
+    (let ([b (s16 (- 0 15536))])
+      (begin
+        (write-line (integer->decimal-bytes (u16->s64 a)) stdout)
+        (write-line (integer->decimal-bytes (s16->s64 b)) stdout)
+        0))))

@@ -1,0 +1,18 @@
+#:module (t1-bytes-read-write-chunks)
+#:import {
+  (io)
+  (numbers)
+  (prim)
+}
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([buf (make-bytes 10)])
+    (let ([n (read-bytes buf stdin 0 10)])
+      (begin
+        (write-all-bytes (integer->decimal-bytes n) stdout)
+        (write-all-bytes #":" stdout)
+        (let ([written (write-bytes buf stdout 0 n)])
+          (begin
+            (newline stdout)
+            (if (= written n) 0 1)))))))

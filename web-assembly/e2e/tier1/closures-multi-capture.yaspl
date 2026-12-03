@@ -1,0 +1,15 @@
+#:module (t1-closures-multi-capture)
+#:import {
+  (io)
+  (numbers)
+  (prim)
+}
+(export (#:values main))
+(types)
+(define (make-linear [a : Int] [b : Int] [c : Int]) : (Int -> Int)
+  (lambda ([x : Int]) (+ (* a x) (+ b c))))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([f (make-linear 3 4 5)])
+    (begin
+      (write-line (integer->decimal-bytes (f 6)) stdout)
+      0)))

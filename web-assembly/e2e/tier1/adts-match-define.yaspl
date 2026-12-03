@@ -1,0 +1,17 @@
+#:module (t1-adts-match-define)
+#:import {
+  (io)
+  (numbers)
+  (prim)
+}
+(export (#:values main))
+(types
+  (define-type Pair
+    (pair [a : Int] [b : Int])))
+(define (sum-pair [p : Pair]) : Int
+  (match-define (pair x y) p)
+  (+ x y))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (integer->decimal-bytes (sum-pair (pair 12 18))) stdout)
+    0))

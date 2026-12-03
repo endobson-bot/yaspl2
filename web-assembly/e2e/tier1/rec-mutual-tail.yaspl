@@ -1,0 +1,15 @@
+#:module (t1-rec-mutual-tail)
+#:import {
+  (io)
+  (prim)
+}
+(export (#:values main))
+(types)
+(define (even-tail? [n : Int]) : Boolean
+  (if (= n 0) #t (odd-tail? (- n 1))))
+(define (odd-tail? [n : Int]) : Boolean
+  (if (= n 0) #f (even-tail? (- n 1))))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (if (even-tail? 120000) #"yes" #"no") stdout)
+    0))

@@ -1,0 +1,12 @@
+#:module (t1-bytes-read-write-all)
+#:import {
+  (io)
+  (prim)
+}
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([all (read-all-bytes stdin)])
+    (begin
+      (write-all-bytes all stdout)
+      0)))

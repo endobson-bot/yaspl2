@@ -1,0 +1,8 @@
+#:module (t1-io-stderr)
+#:import { (io) (prim) }
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line #"hello stderr" stderr)
+    1))

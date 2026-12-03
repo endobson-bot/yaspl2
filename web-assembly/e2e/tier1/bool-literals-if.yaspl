@@ -1,0 +1,12 @@
+#:module (t1-bool-literals-if)
+#:import {
+  (io)
+  (prim)
+}
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (if #t #"yes" #"no") stdout)
+    (write-line (if #f #"yes" #"no") stdout)
+    0))

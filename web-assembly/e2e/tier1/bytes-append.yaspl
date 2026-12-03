@@ -1,0 +1,14 @@
+#:module (t1-bytes-append)
+#:import {
+  (bytes)
+  (io)
+  (list)
+  (prim)
+}
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([res (bytes-append (varargs list #"foo" #"-" #"bar" #"-" #"baz"))])
+    (begin
+      (write-line res stdout)
+      0)))

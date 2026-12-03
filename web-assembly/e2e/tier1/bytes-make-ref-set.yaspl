@@ -1,0 +1,19 @@
+#:module (t1-bytes-make-ref-set)
+#:import {
+  (io)
+  (numbers)
+  (prim)
+}
+(export (#:values main))
+(types)
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (let ([b (make-bytes 4)])
+    (begin
+      (bytes-set! b 0 (u8 65))
+      (bytes-set! b 1 (u8 66))
+      (bytes-set! b 2 (u8 67))
+      (bytes-set! b 3 (u8 33))
+      (write-line (integer->decimal-bytes (bytes-length b)) stdout)
+      (write-line b stdout)
+      (write-line (integer->decimal-bytes (u8->s64 (bytes-ref b 1))) stdout)
+      0)))

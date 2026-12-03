@@ -1,0 +1,19 @@
+#:module (t1-bool-and-or-not)
+#:import {
+  (io)
+  (prim)
+}
+(export (#:values main))
+(types)
+(define (show [b : Boolean]) : Bytes
+  (if b #"T" #"F"))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-all-bytes (show (and #t #t)) stdout)
+    (write-all-bytes (show (and #t #f)) stdout)
+    (write-all-bytes (show (or #f #t)) stdout)
+    (write-all-bytes (show (or #f #f)) stdout)
+    (write-all-bytes (show (not #f)) stdout)
+    (write-all-bytes (show (not #t)) stdout)
+    (newline stdout)
+    0))

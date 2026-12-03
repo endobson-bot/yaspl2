@@ -1,0 +1,22 @@
+#:module (t1-bool-nested-if)
+#:import {
+  (io)
+  (prim)
+}
+(export (#:values main))
+(types)
+(define (classify [n : Int]) : Bytes
+  (if (< n 0)
+      #"neg"
+      (if (= n 0)
+          #"zero"
+          (if (< n 10)
+              #"small"
+              #"large"))))
+(define (main [args : Bytes] [stdin : InputPort] [stdout : OutputPort] [stderr : OutputPort]) : Int
+  (begin
+    (write-line (classify (- 0 5)) stdout)
+    (write-line (classify 0) stdout)
+    (write-line (classify 4) stdout)
+    (write-line (classify 42) stdout)
+    0))
