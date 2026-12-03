@@ -34,7 +34,7 @@
   (hash-ref (environment-statics env) var f))
 
 
-(define (racketize-module module signatures)
+(define (racketize-module module signatures #:submodule-ref? [submodule-ref? #f])
   ;;mapping to identifiers
   (define local-env (make-hash))
   (define local-pattern-env (make-hash))
@@ -56,7 +56,10 @@
   ;; Import forms use no lexical context as it is much faster.
   (define (null-context v) (datum->syntax #f v))
   (define (quoted-mod-name mod-name)
-    (null-context `(,#'quote ,(mod-name->racket-mod-name mod-name))))
+    (define rkt-name (mod-name->racket-mod-name mod-name))
+    (if submodule-ref?
+        (null-context `(submod ".." ,rkt-name))
+        (null-context `(,#'quote ,rkt-name))))
   (define module-import-forms
     (for/list ([imports (in-list (module&-imports module))])
       (match imports
@@ -173,8 +176,10 @@
   (define racket-module
     #`(module #,racket-mod-name racket/base
         (require
-          ;; Ensure that the machine-structs module is instantiated.
-          (only-in (file #,(path->string machine-structs-path)))
+          #,@(if submodule-ref?
+                 empty
+                 ;; Ensure that the machine-structs module is instantiated.
+                 (list #`(only-in (file #,(path->string machine-structs-path)))))
           #,@module-import-forms
           #,@static-import-forms)
 

@@ -10,6 +10,8 @@
   racket/hash)
 (provide
   run-program
+  run-compiled-program
+  racketize-modules
   (struct-out program-result))
 
 
@@ -38,7 +40,9 @@
              [,main-name main-fun]))
          main-fun)
       ns))
+  (run-compiled-program main-fun #:stdin stdin-bytes #:args supplied-args))
 
+(define (run-compiled-program main-fun #:stdin stdin-bytes #:args [supplied-args empty])
   (define process-args (cons #"/binary-path" supplied-args))
   (define merged-process-args
     (apply bytes-append (map (lambda (arg) (bytes-append arg #"\0")) process-args)))
@@ -58,6 +62,6 @@
     (get-output-bytes stderr)))
 
 
-(define (racketize-modules modules signatures)
+(define (racketize-modules modules signatures #:submodule-ref? [submodule-ref? #f])
   (for/list ([module (topo-sort (set->list modules))])
-    (racketize-module module signatures)))
+    (racketize-module module signatures #:submodule-ref? submodule-ref?)))
