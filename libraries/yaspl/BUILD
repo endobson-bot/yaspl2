@@ -1,5 +1,6 @@
 load(
     "//libraries:yaspl.bzl",
+    "node_sh_test",
     "yaspl_bootstrap_library",
     "yaspl_library",
     "yaspl_make_variables",
@@ -273,6 +274,13 @@ yaspl_library(
         "//libraries/data:list",
         "//libraries/formats:web-assembly",
     ],
+)
+
+node_sh_test(
+    name = "wasm-execution-test",
+    data = [":intermediate-to-wasm-test"],
+    script = "wasm-execution-test.sh",
+    testonly = False,
 )
 
 yaspl_bootstrap_library(
