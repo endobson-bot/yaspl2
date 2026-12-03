@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-YASPL2 uses **Bazel** (version specified in `.bazelversion`, currently `8.6.0`). All other build dependencies—including the minimal Racket runtime used for bootstrapping—are fetched automatically by Bazel via `MODULE.bazel`.
+YASPL2 uses **Bazel** (version specified in `.bazelversion`, currently `8.6.0`). All other build and test dependencies—including the minimal Racket runtime used for bootstrapping and Node.js used for WebAssembly/WASI tests—are fetched automatically by Bazel via `MODULE.bazel`.
 
 ### Installing Bazel
 
