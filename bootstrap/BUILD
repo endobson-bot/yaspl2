@@ -80,11 +80,6 @@ racket_library(
 racket_library(
     name = "bootstrap-compiler",
     srcs = ["bootstrap-compiler.rkt"],
-    data = [
-        "//libraries:compiler_library_files",
-        "//libraries/yaspl/runtime:runtime-sources",
-        "//libraries/yaspl/runtime:runtime-sources.list",
-    ],
     deps = [
         ":compiler",
         ":libraries",
@@ -101,6 +96,11 @@ racket_library(
 
 racket_binary(
     name = "bootstrapper",
+    data = [
+        "//libraries:compiler_library_files",
+        "//libraries/yaspl/runtime:runtime-sources",
+        "//libraries/yaspl/runtime:runtime-sources.list",
+    ],
     main_module = "bootstrapper-main.rkt",
     deps = [
         ":bootstrapper-main",
