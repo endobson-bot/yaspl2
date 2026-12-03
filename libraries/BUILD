@@ -973,6 +973,7 @@ yaspl_test(
     name = "type-checker-test",
     srcs = ["type-checker-test.yaspl"],
     deps = [
+        ":prim-types",
         ":type-checker",
         ":type-checker-context",
         ":types",
