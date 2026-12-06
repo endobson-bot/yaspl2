@@ -78,16 +78,50 @@ racket_library(
 )
 
 racket_library(
-    name = "bootstrap-compiler",
-    srcs = ["bootstrap-compiler.rkt"],
-    data = [
-        "//libraries:compiler_library_files",
-        "//libraries/yaspl/runtime:runtime-sources",
-        "//libraries/yaspl/runtime:runtime-sources.list",
-    ],
+    name = "racketize-compiler-main",
+    srcs = ["racketize-compiler-main.rkt"],
     deps = [
         ":compiler",
         ":libraries",
+        ":primitives",
+    ],
+)
+
+racket_binary(
+    name = "racketize-compiler",
+    data = [
+        "//libraries:compiler_library_files",
+    ],
+    main_module = "racketize-compiler-main.rkt",
+    deps = [
+        ":racketize-compiler-main",
+    ],
+)
+
+genrule(
+    name = "gen_compiler_racketized",
+    srcs = [
+        "//libraries:compiler_library_files",
+    ],
+    outs = ["compiler-racketized.rkt"],
+    cmd = "$(execpath :racketize-compiler) $@",
+    tools = [":racketize-compiler"],
+)
+
+racket_library(
+    name = "compiler-racketized",
+    srcs = ["compiler-racketized.rkt"],
+    deps = [
+        ":machine-structs",
+    ],
+)
+
+racket_library(
+    name = "bootstrap-compiler",
+    srcs = ["bootstrap-compiler.rkt"],
+    deps = [
+        ":compiler",
+        ":compiler-racketized",
     ],
 )
 
@@ -101,6 +135,10 @@ racket_library(
 
 racket_binary(
     name = "bootstrapper",
+    data = [
+        "//libraries/yaspl/runtime:runtime-sources",
+        "//libraries/yaspl/runtime:runtime-sources.list",
+    ],
     main_module = "bootstrapper-main.rkt",
     deps = [
         ":bootstrapper-main",

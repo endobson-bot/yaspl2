@@ -34,7 +34,7 @@
   (hash-ref (environment-statics env) var f))
 
 
-(define (racketize-module module signatures)
+(define (racketize-module module signatures #:submodule-ref? [submodule-ref? #f])
   ;;mapping to identifiers
   (define local-env (make-hash))
   (define local-pattern-env (make-hash))
@@ -56,7 +56,10 @@
   ;; Import forms use no lexical context as it is much faster.
   (define (null-context v) (datum->syntax #f v))
   (define (quoted-mod-name mod-name)
-    (null-context `(,#'quote ,(mod-name->racket-mod-name mod-name))))
+    (define rkt-name (mod-name->racket-mod-name mod-name))
+    (if submodule-ref?
+        (null-context `(submod ".." ,rkt-name))
+        (null-context `(,#'quote ,rkt-name))))
   (define module-import-forms
     (for/list ([imports (in-list (module&-imports module))])
       (match imports
@@ -116,10 +119,10 @@
               (with-syntax ([vs (generate-temporaries (variant&-fields variant))])
                 (if (zero? (length (syntax->list #'vs)))
                     #`(define #,constructor-id
-                        (let ([v (variant-val '#,variant-name (vector))])
+                        (let ([v (vector-immutable '#,variant-name)])
                           (lambda () v)))
-                    #`(define (#,constructor-id . vs)
-                        (variant-val '#,variant-name (vector . vs)))))
+                    #`(define (#,constructor-id #,@#'vs)
+                        (vector-immutable '#,variant-name #,@#'vs))))
               (for/list ([field (variant&-fields variant)] [index (in-naturals)])
                 (define field-name (variant-field&-name field))
                 (define field-id (generate-temporary field-name))
@@ -127,7 +130,7 @@
                   (string->symbol (format "~a-~a" variant-name field-name))
                   field-id)
                 #`(define (#,field-id v)
-                    (vector-ref (variant-val-fields v) #,index)))))))))
+                    (vector-ref v #,(add1 index))))))))))
 
 
   (for ([(name _) (in-hash (module&-definitions module))])
@@ -173,8 +176,10 @@
   (define racket-module
     #`(module #,racket-mod-name racket/base
         (require
-          ;; Ensure that the machine-structs module is instantiated.
-          (only-in (file #,(path->string machine-structs-path)))
+          #,@(if submodule-ref?
+                 empty
+                 ;; Ensure that the machine-structs module is instantiated.
+                 (list #`(only-in (file #,(path->string machine-structs-path)))))
           #,@module-import-forms
           #,@static-import-forms)
 
@@ -198,10 +203,15 @@
      (define body-env
        (for/fold ([env env]) ([var (in-list vars)] [id (in-list body-vars)])
          (environment-set/value env var id)))
-     #`(let ([val #,(racketize-expr env expr)]
-             [succ (lambda (#,@body-vars) #,(racketize-block body-env defs body))])
-         (#,(racketize-pattern pattern (environment-patterns env) vars)
-          val succ (lambda () (error 'match))))]))
+     (define temp-env
+       (for/hash ([var (in-list vars)] [id (in-list body-vars)])
+         (values var id)))
+     (define val-id (generate-temporary 'val))
+     #`(let ([#,val-id #,(racketize-expr env expr)])
+         #,(racketize-pattern-match
+             pattern (environment-patterns env) temp-env val-id
+             #'(error 'match)
+             (racketize-block body-env defs body)))]))
 
 ;; env is hash table to expressions which evaluate to the value
 (define (racketize-expr env expr)
@@ -265,6 +275,7 @@
 
      #`(lambda (#,@ids) #,(racketize-block new-env defs body))]
     [(case& expr clauses)
+     (define val-id (generate-temporary 'val))
      (define form
        (for/fold ([form #'(error 'end-of-case)]) ([clause (in-list (reverse clauses))])
          (match-define (case-clause& pattern (block& defs expr)) clause)
@@ -273,13 +284,18 @@
          (define body-env
            (for/fold ([env env]) ([var (in-list vars)] [id (in-list body-vars)])
              (environment-set/value env var id)))
+         (define temp-env
+           (for/hash ([var (in-list vars)] [id (in-list body-vars)])
+             (values var id)))
          (define body (racketize-block body-env defs expr))
-         #`(#,(racketize-pattern pattern (environment-patterns env) vars)
-            val
-            (lambda (#,@body-vars) #,body)
-            (lambda () #,form))))
+         (if (<= (pattern-failure-count pattern) 1)
+             (racketize-pattern-match pattern (environment-patterns env) temp-env val-id form body)
+             (let ([fail-id (generate-temporary 'fail)])
+               #`(let ([#,fail-id (lambda () #,form)])
+                   #,(racketize-pattern-match
+                       pattern (environment-patterns env) temp-env val-id #`(#,fail-id) body))))))
 
-     #`(let ([val #,(racketize-expr env expr)]) #,form)]))
+     #`(let ([#,val-id #,(racketize-expr env expr)]) #,form)]))
 
 (define (pattern-variables p)
   (define (recur p acc)
